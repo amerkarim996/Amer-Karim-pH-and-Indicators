@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-ph-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "pH and indicators: strong acids and bases, dilution, buffers, neutralisation volumes and indicator colours, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

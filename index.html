@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — pH and Indicators</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — pH and Indicators</h1>
+  <p>الأس الهيدروجيني للأحماض والقواعد القوية، التخفيف، المحاليل المنظمة، وحجوم التعادل والمؤشرات</p>
+</header>
+<main>
+<section>
+  <h2>1) حمض أو قاعدة قوية</h2>
+  <div class="grid">
+    <div><label for="c1">التركيز (mol/L)</label><input id="c1" value="0.1"></div>
+    <div><label for="n1">عدد البروتونات أو مجموعات OH</label><input id="n1" value="1"></div>
+  </div>
+  <p class="hint">الحمض الأحادي: [H+] = التركيز. القاعدة الأحادية: [OH-] = التركيز، و pH = 14 − pOH.</p>
+  <p style="margin-top:12px"><button onclick="runStrong()">احسب pH</button></p>
+  <div id="sout"></div>
+</section>
+
+<section>
+  <h2>2) التخفيف</h2>
+  <div class="grid">
+    <div><label for="p2">pH قبل التخفيف</label><input id="p2" value="2"></div>
+    <div><label for="f2">معامل التخفيف (كم مرة)</label><input id="f2" value="10"></div>
+  </div>
+  <p class="hint">التخفيف عشر مرات يرفع pH الحمض درجة واحدة.</p>
+  <p style="margin-top:12px"><button onclick="runDilution()">احسب pH بعد التخفيف</button></p>
+  <div id="dout"></div>
+</section>
+
+<section>
+  <h2>3) المحلول المنظم</h2>
+  <div class="grid">
+    <div><label for="pka">pKa للحمض الضعيف</label><input id="pka" value="4.76"></div>
+    <div><label for="salt">تركيز الملح (mol/L)</label><input id="salt" value="1"></div>
+    <div><label for="acid">تركيز الحمض (mol/L)</label><input id="acid" value="1"></div>
+  </div>
+  <p class="hint">pH = pKa + log([ملح]/[حمض]).</p>
+  <p style="margin-top:12px"><button onclick="runBuffer()">احسب pH</button></p>
+  <div id="bout"></div>
+</section>
+
+<section>
+  <h2>4) حجم القاعدة اللازم للتعادل</h2>
+  <div class="grid">
+    <div><label for="ca">تركيز الحمض (mol/L)</label><input id="ca" value="0.1"></div>
+    <div><label for="va">حجم الحمض (mL)</label><input id="va" value="25"></div>
+    <div><label for="na">بروتونات الحمض</label><input id="na" value="1"></div>
+    <div><label for="cb">تركيز القاعدة (mol/L)</label><input id="cb" value="0.1"></div>
+    <div><label for="nb">مجموعات OH في القاعدة</label><input id="nb" value="1"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runNeutral()">احسب الحجم</button></p>
+  <div id="nout"></div>
+</section>
+
+<section>
+  <h2>5) المؤشر المناسب</h2>
+  <div class="grid">
+    <div><label for="eq">pH عند نقطة التعادل</label><input id="eq" value="7"></div>
+  </div>
+  <p class="hint">الجدول يوضح لون كل مؤشر عند الـ pH ده، ومين المناسب للتعادل.</p>
+  <p style="margin-top:12px"><button onclick="runIndicator()">اعرض المؤشرات</button></p>
+  <div id="iout"></div>
+</section>
+<footer>Amer Karim · الأس الهيدروجيني والمؤشرات · Kw = 1e-14 عند 25 °C</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runStrong() {
+  try {
+    var rows = [row('لو حمض', 'pH = ' + num(pH.strongAcidPh(v('c1'), v('n1'))))];
+    try { rows.push(row('لو قاعدة', 'pH = ' + num(pH.strongBasePh(v('c1'), v('n1'))))); } catch (e) { rows.push(row('لو قاعدة', e.message)); }
+    show('sout', rows);
+  } catch (e) { fail('sout', e); }
+}
+
+function runDilution() {
+  try {
+    show('dout', [row('pH بعد التخفيف', num(pH.phAfterDilution(v('p2'), v('f2')))), row('التصنيف', pH.classify(v('p2')))]);
+  } catch (e) { fail('dout', e); }
+}
+
+function runBuffer() {
+  try {
+    var p = pH.bufferPh(v('pka'), v('salt'), v('acid'));
+    show('bout', [row('pH المحلول المنظم', num(p)), row('التصنيف', pH.classify(p))]);
+  } catch (e) { fail('bout', e); }
+}
+
+function runNeutral() {
+  try {
+    var ml = pH.neutralisationVolume(v('ca'), v('va'), v('na'), v('cb'), v('nb'));
+    show('nout', [row('حجم القاعدة اللازم', num(ml) + ' mL'), row('باللتر', num(ml / 1000) + ' L')]);
+  } catch (e) { fail('nout', e); }
+}
+
+function runIndicator() {
+  try {
+    var rows = pH.indicatorAt(v('eq')).map(function (i) { return row(i.nameAr, i.colour + (i.changing ? ' (في مدى التغير)' : '')); });
+    var suit;
+    try { suit = pH.suitableIndicator(v('eq')).join('، '); } catch (e) { suit = e.message; }
+    rows.push(row('المؤشر المناسب', suit));
+    show('iout', rows);
+  } catch (e) { fail('iout', e); }
+}
+</script>
+</html>
